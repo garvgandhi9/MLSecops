@@ -1,0 +1,33 @@
+EXPERIMENT 1 - Git repository for Heat Wave Monitoring System
+=============================================================
+
+STEP A - On github.com
+  New repository -> name: heatwave-monitoring -> Public
+  Do NOT tick "Add a README" -> Create repository
+
+STEP B - In VS Code
+  File -> Open Folder -> exp01_heatwave_git
+  Terminal -> New Terminal, then type:
+
+python heatwave.py
+
+git init -b main
+git status
+git add heatwave.py README.md ui.py
+git commit -m "Add heat wave monitoring program and README"
+git log --oneline
+
+git remote add origin https://github.com/YOUR-USERNAME/heatwave-monitoring.git
+git remote -v
+git push -u origin main
+
+(A browser window may open asking you to sign in to GitHub - sign in.)
+
+STEP C - Refresh the GitHub page. heatwave.py and README.md are now uploaded.
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

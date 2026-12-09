@@ -1,0 +1,40 @@
+EXPERIMENT 7 - Soil moisture data preprocessing (Sugarcane Irrigation)
+=====================================================================
+
+STEP 0 - CREATE YOUR OWN SMALL CSV FILE
+  VS Code Explorer -> right-click the folder -> New File -> type the name -> paste/type the rows -> Ctrl+S
+  (An empty value between two commas = a missing value. Keep it, the code handles it.)
+
+  File name: soil_moisture_data.csv
+  ----------------------------
+  field_id,date,soil_moisture,air_temp,humidity,rainfall,crop_stage,irrigation_needed
+  F1,2026-03-01,28,34,40,0,Tillering,Yes
+  F2,2026-03-01,55,30,65,0,Tillering,No
+  F3,2026-03-01,,35,38,0,Grand Growth,Yes
+  F1,2026-03-02,62,29,70,12,Tillering,No
+  F2,2026-03-02,31,36,35,0,,Yes
+  F3,2026-03-02,48,,50,2,Grand Growth,No
+  F1,2026-03-03,25,37,30,0,Grand Growth,Yes
+  F2,2026-03-03,58,31,,15,Maturity,No
+  F1,2026-03-01,28,34,40,0,Tillering,Yes
+  F2,2026-03-02,31,36,35,0,,Yes
+
+
+
+Open folder exp07_sugarcane_preprocessing in VS Code, open terminal:
+
+python preprocess.py
+
+Output shows:
+  1. Number of duplicates and the shape after removing them
+  2. Missing values before / after
+  3. Correlation of each feature with irrigation_needed
+     (soil_moisture and rainfall are the strongest)
+  4. Final selected features, saved to soil_clean.csv
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

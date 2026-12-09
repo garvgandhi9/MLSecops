@@ -1,0 +1,43 @@
+EXPERIMENT 18 - Security scan of the Satellite Monitoring Docker image with Trivy
+================================================================================
+
+Trivy is run as a Docker container, so nothing extra needs installing.
+Start Docker Desktop first. Needs internet (Trivy downloads its
+vulnerability database the first time - takes about a minute).
+
+Open folder exp18_trivy_satellite in VS Code, open terminal (PowerShell):
+
+---- 1. Build the image ----
+docker build -t satellite-app .
+docker run --rm satellite-app
+
+---- 2. Scan the image (all vulnerabilities) ----
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image satellite-app
+
+---- 3. Only HIGH and CRITICAL ----
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --severity HIGH,CRITICAL satellite-app
+
+---- 4. Save the report to a file ----
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image satellite-app > trivy_report.txt
+
+How to read the output:
+  Library | Vulnerability (CVE id) | Severity | Installed Version | Fixed Version | Title
+  The summary line shows: Total: N (UNKNOWN, LOW, MEDIUM, HIGH, CRITICAL)
+  Fix = upgrade the package to the "Fixed Version" or use a newer base image.
+
+---- IF step 2 gives a docker.sock error, use this instead ----
+docker save satellite-app -o satellite.tar
+docker run --rm -v "${PWD}:/scan" aquasec/trivy image --input /scan/satellite.tar
+
+---- To show MORE vulnerabilities (comparison) ----
+In Dockerfile change   FROM python:3.11-slim   to   FROM python:3.8
+docker build -t satellite-app-old .
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --severity HIGH,CRITICAL satellite-app-old
+   (old full image has many more HIGH/CRITICAL issues than the slim one)
+
+---- APPLICATION UI (simple window) ----
+The scanned image runs app.py. Screen version of the same app on your laptop:
+
+python ui.py
+
+(Close the window to get the terminal back.)

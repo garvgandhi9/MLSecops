@@ -1,0 +1,10 @@
+battery_id,cycle,voltage,temperature,capacity,operator,status
+TB-1,10,3.8,35.2,2.1,Ravi,Healthy
+TB-1,50,3.7,41.5,2.0,Ravi,Healthy
+TB-2,120,3.6,,1.9,Neha,Healthy
+TB-2,200,3.5,58.3,1.7,Neha,Faulty
+TB-3,300,,64.8,1.5,Amit,Faulty
+TB-3,15,3.8,36.0,2.1,Amit,Healthy
+TB-4,400,3.3,67.2,1.4,Ravi,Faulty
+TB-4,80,3.7,40.2,,Neha,Healthy
+TB-1,50,3.7,41.5,2.0,Ravi,Healthy

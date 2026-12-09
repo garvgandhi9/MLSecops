@@ -1,0 +1,28 @@
+EXPERIMENT 2 - GitHub repository for Sugarcane Irrigation Prediction System
+==========================================================================
+
+STEP A - On github.com
+  New repository -> name: sugarcane-irrigation -> Public
+  Do NOT tick "Add a README" -> Create repository
+
+STEP B - Open folder exp02_sugarcane_github in VS Code, open terminal:
+
+python irrigation.py
+
+git init -b main
+git add dataset_description.md irrigation.py ui.py
+git status
+git commit -m "Add dataset description and irrigation prediction source"
+git log --oneline
+
+git remote add origin https://github.com/YOUR-USERNAME/sugarcane-irrigation.git
+git push -u origin main
+
+STEP C - Refresh GitHub. Both files are visible (dataset_description.md shows as a table).
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

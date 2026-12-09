@@ -1,0 +1,38 @@
+EXPERIMENT 8 - Satellite telemetry cleaning, feature selection, normalization
+============================================================================
+
+STEP 0 - CREATE YOUR OWN SMALL CSV FILE
+  VS Code Explorer -> right-click the folder -> New File -> type the name -> paste/type the rows -> Ctrl+S
+  (An empty value between two commas = a missing value. Keep it, the code handles it.)
+
+  File name: satellite_telemetry.csv
+  ----------------------------
+  timestamp,satellite_id,battery_voltage,temp_internal,signal_strength,mode_flag
+  10:00,SAT-01,28.1,22.4,-90,1
+  10:10,SAT-01,27.9,22.8,-91,1
+  10:20,SAT-01,,23.1,-89,1
+  10:30,SAT-01,28.3,38.5,-999,1
+  10:40,SAT-01,24.0,22.6,-92,1
+  10:50,SAT-01,28.0,,-90,1
+  11:00,SAT-01,27.8,22.9,-88,1
+  11:10,SAT-01,28.2,23.0,-91,1
+  11:00,SAT-01,27.8,22.9,-88,1
+
+
+
+Open folder exp08_satellite_preprocessing in VS Code, open terminal:
+
+python preprocess.py
+
+Output shows:
+  1. Duplicates removed, -999 values converted to missing, missing values filled
+  2. mode_flag removed by VarianceThreshold (it never changes)
+  3. StandardScaler: every feature now has mean 0 and std 1
+  4. telemetry_ready.csv is created for anomaly detection
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

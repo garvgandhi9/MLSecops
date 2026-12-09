@@ -1,0 +1,76 @@
+EXPERIMENT 10 - Battery data cleaning + versioned dataset with DVC
+=================================================================
+
+STEP 0 - CREATE YOUR OWN SMALL CSV FILE
+  VS Code Explorer -> right-click the folder -> New File -> type the name -> paste/type the rows -> Ctrl+S
+  (An empty value between two commas = a missing value. Keep it, the code handles it.)
+
+  File name: battery_data.csv
+  ----------------------------
+  battery_id,cycle,voltage,temperature,capacity,operator,status
+  TB-1,10,3.8,35.2,2.1,Ravi,Healthy
+  TB-1,50,3.7,41.5,2.0,Ravi,Healthy
+  TB-2,120,3.6,,1.9,Neha,Healthy
+  TB-2,200,3.5,58.3,1.7,Neha,Faulty
+  TB-3,300,,64.8,1.5,Amit,Faulty
+  TB-3,15,3.8,36.0,2.1,Amit,Healthy
+  TB-4,400,3.3,67.2,1.4,Ravi,Faulty
+  TB-4,80,3.7,40.2,,Neha,Healthy
+  TB-1,50,3.7,41.5,2.0,Ravi,Healthy
+
+
+
+Open folder exp10_battery_dvc in VS Code, open terminal:
+
+---- Setup Git + DVC ----
+pip install dvc   (already done if you installed requirements_all.txt)
+git init -b main
+python -m dvc init
+git status
+git commit -m "Initialize DVC"
+
+---- DATASET VERSION 1 ----
+python clean_data.py
+python -m dvc add battery_clean.csv
+     (creates battery_clean.csv.dvc and adds the csv to .gitignore)
+type battery_clean.csv.dvc
+git add battery_clean.csv.dvc .gitignore clean_data.py
+git commit -m "Dataset version 1: cleaned battery data"
+git tag v1
+python count_rows.py
+
+---- DATASET VERSION 2 ----
+Open clean_data.py, change   REMOVE_OVERHEATED = False   to   True , save.
+
+python clean_data.py
+python -m dvc status
+python -m dvc add battery_clean.csv
+git add battery_clean.csv.dvc clean_data.py
+git commit -m "Dataset version 2: removed overheated readings"
+git tag v2
+python count_rows.py
+
+---- SWITCH BETWEEN VERSIONS ----
+git log --oneline
+git checkout v1
+python -m dvc checkout
+python count_rows.py          (8 rows - version 1 is back)
+
+git checkout main
+python -m dvc checkout
+python count_rows.py          (6 rows - version 2)
+
+---- Optional: store data in a DVC remote (a local folder) ----
+python -m dvc remote add -d storage ../dvc_storage
+python -m dvc push
+git add .dvc/config
+git commit -m "Add DVC remote"
+
+Note: If "dvc" is not recognized, use:  python -m dvc init  (same for other dvc commands)
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

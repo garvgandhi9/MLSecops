@@ -1,0 +1,40 @@
+EXPERIMENT 6 - Weather data preprocessing (Heat Wave Monitoring)
+================================================================
+
+STEP 0 - CREATE YOUR OWN SMALL CSV FILE
+  VS Code Explorer -> right-click the folder -> New File -> type the name -> paste/type the rows -> Ctrl+S
+  (An empty value between two commas = a missing value. Keep it, the code handles it.)
+
+  File name: weather_data.csv
+  ----------------------------
+  date,city,max_temp,min_temp,humidity,heat_index
+  2026-05-01,Delhi,41.2,28.5,35,43.0
+  2026-05-02,Delhi,,29.1,32,44.1
+  2026-05-03,Jaipur,43.5,30.2,,45.6
+  2026-05-04,Jaipur,39.8,27.4,40,41.5
+  2026-05-05,Nagpur,45.1,,28,47.2
+  2026-05-06,Nagpur,44.0,31.0,30,
+  2026-05-07,,38.6,26.8,45,40.1
+  2026-05-08,Delhi,42.3,29.6,33,44.0
+  2026-05-09,Jaipur,,28.9,38,43.2
+  2026-05-10,Nagpur,46.2,32.5,25,48.0
+
+
+
+Open folder exp06_heatwave_preprocessing in VS Code, open terminal:
+
+python preprocess.py
+
+Output shows:
+  1. Missing values per column
+  2. Missing values after filling (all 0)
+  3. min / max of max_temp, min_temp, heat_index before and after
+     normalization (after = 0 to 1)
+  4. weather_clean.csv is created
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

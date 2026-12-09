@@ -1,0 +1,11 @@
+patient_id,age,gender,color,glucose,protein,ph,wbc,health_status
+1,25,Female,Pale Yellow,Negative,Negative,6.0,2,Healthy
+2,42,Male,Dark Yellow,Negative,Positive,6.5,25,Infection
+3,55,Male,Yellow,Positive,Negative,5.5,3,Diabetes Risk
+4,,Female,Pale Yellow,Negative,Negative,6.2,1,Healthy
+5,33,Female,Amber,Negative,Positive,,30,Infection
+6,61,Male,,Positive,Trace,5.8,4,Diabetes Risk
+7,29,Male,Yellow,Negative,Negative,6.8,,Healthy
+8,47,Female,Dark Yellow,Trace,Positive,6.1,18,Infection
+9,38,,Pale Yellow,Negative,Negative,6.4,2,Healthy
+10,52,Male,Yellow,Positive,Negative,5.6,5,Diabetes Risk

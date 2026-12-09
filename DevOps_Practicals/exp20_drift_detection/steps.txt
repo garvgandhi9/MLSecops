@@ -1,0 +1,61 @@
+EXPERIMENT 20 - Data drift detection (Sugarcane Irrigation)
+==========================================================
+
+STEP 0 - CREATE YOUR OWN SMALL CSV FILE
+  VS Code Explorer -> right-click the folder -> New File -> type the name -> paste/type the rows -> Ctrl+S
+  (An empty value between two commas = a missing value. Keep it, the code handles it.)
+
+  File name: reference_data.csv
+  ----------------------------
+  soil_moisture,temperature,humidity
+  45,30,65
+  48,29,62
+  42,31,68
+  50,30,64
+  46,28,66
+  44,32,63
+  47,30,67
+  43,29,65
+  49,31,61
+  45,30,66
+
+  File name: new_data.csv
+  ----------------------------
+  soil_moisture,temperature,humidity
+  33,35,64
+  30,34,66
+  35,36,63
+  31,35,67
+  34,33,65
+  32,37,62
+  29,34,68
+  36,35,64
+  33,36,66
+  31,34,65
+
+
+
+Files:
+  reference_data.csv  - soil/weather data the model was trained on (10 rows)
+  new_data.csv        - new incoming data (10 rows)
+  drift.py            - compares the two with the Kolmogorov-Smirnov (KS) test
+
+Method: for each feature, the KS test checks if the reference and new
+values come from the same distribution. p-value < 0.05 -> drift.
+
+Open folder exp20_drift_detection in VS Code, open terminal:
+
+python drift.py
+
+Expected result:
+  soil_moisture  -> DRIFT DETECTED  (new soil is much drier)
+  temperature    -> DRIFT DETECTED  (new days are hotter)
+  humidity       -> No drift
+  -> model should be retrained
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

@@ -1,0 +1,45 @@
+EXPERIMENT 3 - Version control for Satellite Monitoring System
+==============================================================
+
+Open folder exp03_satellite_versioning in VS Code, open terminal:
+
+---- COMMIT 1 (original file) ----
+python satellite.py
+git init -b main
+git add satellite.py
+git commit -m "Version 1: battery level monitoring"
+
+---- MODIFY THE FILE ----
+Open satellite.py and paste these lines at the BOTTOM, then save (Ctrl+S):
+
+# Version 2: check satellite temperature
+temperatures = [21.5, 22.0, 35.8, 22.4, 21.9]
+for i, t in enumerate(temperatures):
+    if t > 30:
+        print("WARNING: high temperature at reading", i + 1, "->", t, "C")
+if min(battery_levels) < 80:
+    print("WARNING: battery is getting low")
+
+---- COMMIT 2 (modified file) ----
+python satellite.py
+git status
+git diff
+git add satellite.py
+git commit -m "Version 2: added temperature and low battery warnings"
+
+---- VIEW THE COMMIT HISTORY ----
+git log
+git log --oneline
+git show HEAD
+git diff HEAD~1 HEAD
+
+(Press q to exit if the log opens in a scrolling view.)
+
+Optional - see old version:   git show HEAD~1:satellite.py
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

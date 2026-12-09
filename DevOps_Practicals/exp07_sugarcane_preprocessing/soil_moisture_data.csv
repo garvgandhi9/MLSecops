@@ -1,0 +1,11 @@
+field_id,date,soil_moisture,air_temp,humidity,rainfall,crop_stage,irrigation_needed
+F1,2026-03-01,28,34,40,0,Tillering,Yes
+F2,2026-03-01,55,30,65,0,Tillering,No
+F3,2026-03-01,,35,38,0,Grand Growth,Yes
+F1,2026-03-02,62,29,70,12,Tillering,No
+F2,2026-03-02,31,36,35,0,,Yes
+F3,2026-03-02,48,,50,2,Grand Growth,No
+F1,2026-03-03,25,37,30,0,Grand Growth,Yes
+F2,2026-03-03,58,31,,15,Maturity,No
+F1,2026-03-01,28,34,40,0,Tillering,Yes
+F2,2026-03-02,31,36,35,0,,Yes

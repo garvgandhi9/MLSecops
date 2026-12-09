@@ -1,0 +1,38 @@
+EXPERIMENT 15 - GitHub Actions workflow for Heat Wave Monitoring
+================================================================
+
+Files:
+  heatwave.py
+  .github/workflows/heatwave.yml   <- the workflow (runs on every push to main)
+
+STEP A - On github.com: create an empty repo "heatwave-actions" (no README).
+
+STEP B - Open folder exp15_actions_heatwave in VS Code, open terminal:
+
+python heatwave.py
+
+git init -b main
+git add heatwave.py ui.py .github
+git commit -m "Add heat wave program and GitHub Actions workflow"
+git remote add origin https://github.com/YOUR-USERNAME/heatwave-actions.git
+git push -u origin main
+
+STEP C - On GitHub, open the "Actions" tab.
+  The workflow "Heat Wave Monitoring" is running / green tick.
+  Click it -> run-program -> "Run heat wave program" to see the output.
+
+STEP D - Show it runs automatically on every push:
+  Change a number in heatwave.py (e.g. 36.9 -> 42.0), save, then:
+
+git add heatwave.py
+git commit -m "Update temperatures"
+git push
+
+  A new run appears in the Actions tab.
+
+---- APPLICATION UI (simple window) ----
+GitHub Actions runs heatwave.py. Screen version on your laptop:
+
+python ui.py
+
+(Close the window to get the terminal back.)

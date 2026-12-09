@@ -1,0 +1,37 @@
+EXPERIMENT 16 - CI pipeline for Sugarcane Irrigation Prediction
+===============================================================
+
+Files:
+  irrigation.py, fields.csv          - the application
+  test_irrigation.py                 - test file (5 tests)
+  requirements.txt                   - dependencies
+  .github/workflows/ci.yml           - CI pipeline: install deps -> run tests
+
+STEP A - Test locally first (open folder exp16_ci_sugarcane in VS Code):
+
+pip install -r requirements.txt
+python irrigation.py
+python -m pytest -v test_irrigation.py          (5 passed)
+
+STEP B - Create empty repo "sugarcane-ci" on GitHub, then:
+
+git init -b main
+git add irrigation.py fields.csv test_irrigation.py requirements.txt ui.py .github
+git commit -m "Add irrigation app, tests and CI pipeline"
+git remote add origin https://github.com/YOUR-USERNAME/sugarcane-ci.git
+git push -u origin main
+
+STEP C - GitHub -> Actions tab -> "Sugarcane Irrigation CI"
+  Open the run: "Install dependencies" and "Run tests" both green, 5 passed.
+
+Optional - show a FAILING pipeline:
+  In test_irrigation.py change  == "Yes"  to  == "No"  in the first test, then
+  git commit -am "break a test"  and  git push   -> red cross in Actions.
+  Change it back and push again -> green.
+
+---- APPLICATION UI (simple window) ----
+CI runs the tests. Screen version of the app on your laptop:
+
+python ui.py
+
+(Close the window to get the terminal back.)

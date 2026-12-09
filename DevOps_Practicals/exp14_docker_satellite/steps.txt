@@ -1,0 +1,32 @@
+EXPERIMENT 14 - Docker image for Satellite Monitoring app
+========================================================
+
+Start Docker Desktop first.
+
+Open folder exp14_docker_satellite in VS Code, open terminal:
+
+docker build -t satellite-app .
+docker images
+
+docker run --name sat-container satellite-app
+
+---- Verify execution ----
+docker ps -a                    (STATUS: Exited (0) = success)
+docker logs sat-container       (shows the program output again)
+docker inspect sat-container --format "{{.State.ExitCode}}"     (prints 0)
+
+---- Run with a shell inside the container (optional) ----
+docker run -it --rm satellite-app bash
+   then inside:  python app.py
+                 pip list
+                 exit
+
+---- Clean up ----
+docker rm sat-container
+
+---- APPLICATION UI (simple window) ----
+Docker runs app.py (no screen inside a container). Show the screen version on your laptop:
+
+python ui.py
+
+(Close the window to get the terminal back.)

@@ -1,0 +1,50 @@
+EXPERIMENT 4 - Branch "model-development" and merge into main
+=============================================================
+
+Open folder exp04_battery_branch in VS Code, open terminal:
+
+---- First commit on main ----
+python battery.py
+git init -b main
+git add battery.py README.md ui.py
+git commit -m "Initial thermal battery monitoring project"
+
+---- Create and switch to the new branch ----
+git branch model-development
+git checkout model-development
+git branch                      (the * shows you are on model-development)
+
+---- Modify README.md ----
+Open README.md and paste this at the bottom, then save:
+
+## Model Development
+- A Decision Tree model will predict whether a cell is Healthy or Faulty
+- Features: temperature, voltage, current, internal resistance
+- Work in progress on branch model-development
+
+git status
+git add README.md
+git commit -m "Update README with model development plan"
+git log --oneline
+
+---- Merge into main ----
+git checkout main
+type README.md                  (old README - no Model Development section yet)
+git merge model-development       (says "Fast-forward" = merged successfully)
+type README.md                  (now has the new section)
+
+git log --oneline --graph --all
+git branch
+
+Optional - delete the branch after merging:  git branch -d model-development
+
+Optional - push to GitHub (create empty repo "thermal-battery" first):
+git remote add origin https://github.com/YOUR-USERNAME/thermal-battery.git
+git push -u origin main
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

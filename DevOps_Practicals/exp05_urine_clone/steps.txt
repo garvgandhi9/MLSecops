@@ -1,0 +1,35 @@
+EXPERIMENT 5 - Clone a repository, add a file, push
+===================================================
+
+STEP A - On github.com
+  New repository -> name: health-monitoring -> Public
+  TICK "Add a README file" (so the repo is not empty) -> Create
+  Click the green "Code" button -> copy the HTTPS link
+
+  (You can also clone the repo you made in Experiment 1 instead.)
+
+STEP B - Open folder exp05_urine_clone in VS Code, open terminal:
+
+git clone https://github.com/YOUR-USERNAME/health-monitoring.git
+cd health-monitoring
+dir
+
+copy ..\urine_test.py .
+copy ..\ui.py .
+python urine_test.py
+
+git status
+git add urine_test.py ui.py
+git commit -m "Add urine test health monitoring program"
+git push origin main
+
+git log --oneline
+
+STEP C - Refresh GitHub. urine_test.py now appears next to README.md.
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)

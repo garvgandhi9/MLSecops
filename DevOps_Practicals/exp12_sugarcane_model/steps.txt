@@ -1,0 +1,46 @@
+EXPERIMENT 12 - Sugarcane Irrigation Prediction (Decision Tree)
+==============================================================
+
+STEP 0 - CREATE YOUR OWN SMALL CSV FILE
+  VS Code Explorer -> right-click the folder -> New File -> type the name -> paste/type the rows -> Ctrl+S
+  (An empty value between two commas = a missing value. Keep it, the code handles it.)
+
+  File name: irrigation_data.csv
+  ----------------------------
+  soil_moisture,temperature,humidity,rainfall,irrigation
+  28,31,45,0,Yes
+  55,30,65,2,No
+  45,36,40,0,Yes
+  30,29,50,18,No
+  62,34,60,0,No
+  25,35,35,0,Yes
+  48,34,42,0,Yes
+  70,28,75,5,No
+  33,30,55,0,Yes
+  52,32,60,0,No
+  40,30,58,0,No
+  22,37,30,1,Yes
+  58,29,68,12,No
+  44,35,38,0,Yes
+  65,31,70,0,No
+  31,33,48,3,Yes
+  47,31,52,0,No
+  26,30,44,20,No
+  38,36,36,0,Yes
+  60,35,62,0,No
+
+
+
+Open folder exp12_sugarcane_model in VS Code, open terminal:
+
+python model.py
+
+Output shows a table of Actual vs Predicted for test rows,
+the accuracy, and a prediction for a new field.
+
+---- APPLICATION UI (simple window) ----
+A small window app for this experiment:
+
+python ui.py
+
+(Close the window to get the terminal back.)
